@@ -1,0 +1,26 @@
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environments
+myworld/
+venv/
+.venv/
+
+# Local database
+db.sqlite3
+db.sqlite3-journal
+
+# Sensitive environment variables
+.env
+
+# Mac system files
+.DS_Store
+
+# VS Code settings
+.vscode/
+
+# Collected static files
+staticfiles/
+db.sqlite3.backup

@@ -1,0 +1,71 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <title>Add Assignment</title>
+
+    <!-- Connects the CSS file -->
+    <link
+        rel="stylesheet"
+        href="{% static 'assignments/style.css' %}"
+    >
+</head>
+
+
+<body>
+
+    <!-- Navigation bar -->
+    <div class="navbar">
+
+        <h1>Student Assignment Planner</h1>
+
+        <div class="nav-links">
+
+            <a href="{% url 'dashboard' %}">
+                Dashboard
+            </a>
+
+            <a href="{% url 'add_assignment' %}">
+                Add Assignment
+            </a>
+
+            <a href="{% url 'completed_assignments' %}">
+                Completed Assignments
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- Main page content -->
+    <div class="container">
+
+        <h2>Add Assignment</h2>
+
+        <!-- Assignment form -->
+        <div class="form-card">
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button type="submit" class="save-button">
+                    Save Assignment
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

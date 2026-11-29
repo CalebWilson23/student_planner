@@ -1,0 +1,97 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <title>Completed Assignments</title>
+
+    <!-- Connects the CSS file -->
+    <link
+        rel="stylesheet"
+        href="{% static 'assignments/style.css' %}"
+    >
+</head>
+
+
+<body>
+
+    <!-- Navigation bar -->
+    <div class="navbar">
+
+        <h1>Student Assignment Planner</h1>
+
+        <div class="nav-links">
+
+            <a href="{% url 'dashboard' %}">
+                Dashboard
+            </a>
+
+            <a href="{% url 'add_assignment' %}">
+                Add Assignment
+            </a>
+
+            <a href="{% url 'completed_assignments' %}">
+                Completed Assignments
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- Main page content -->
+    <div class="container">
+
+        <h2>Completed Assignments</h2>
+
+
+        <!-- Checks if completed assignments exist -->
+        {% if assignments %}
+
+
+            <!-- Loops through completed assignments -->
+            {% for assignment in assignments %}
+
+                <div class="assignment-card">
+
+                    <h3>{{ assignment.title }}</h3>
+
+                    <p>
+                        Course: {{ assignment.course }}
+                    </p>
+
+                    <p>
+                        Description: {{ assignment.description }}
+                    </p>
+
+                    <p>
+                        Due Date: {{ assignment.due_date }}
+                    </p>
+
+                    <p>
+                        Priority: {{ assignment.priority }}
+                    </p>
+
+                    <span class="completed-badge">
+                        Completed
+                    </span>
+
+                </div>
+
+            {% endfor %}
+
+
+        {% else %}
+
+            <p>No completed assignments yet.</p>
+
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,51 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account</title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'assignments/style.css' %}"
+    >
+</head>
+
+<body>
+
+    <!-- Navigation bar -->
+    <div class="navbar">
+        <h1>Student Assignment Planner</h1>
+    </div>
+
+    <!-- Registration container -->
+    <div class="auth-container">
+
+        <h2>Create Account</h2>
+
+        <p>Create an account to manage your assignments.</p>
+
+        <!-- Registration form -->
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <!-- Displays Django's registration fields -->
+            {{ form.as_p }}
+
+            <!-- Creates the user account -->
+            <button type="submit" class="auth-button">
+                Register
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>

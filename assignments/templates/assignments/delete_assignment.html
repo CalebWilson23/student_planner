@@ -1,0 +1,80 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <title>Delete Assignment</title>
+
+    <!-- Connects the CSS file -->
+    <link
+        rel="stylesheet"
+        href="{% static 'assignments/style.css' %}"
+    >
+</head>
+
+<body>
+
+    <!-- Navigation bar -->
+    <div class="navbar">
+
+        <h1>Student Assignment Planner</h1>
+
+        <div class="nav-links">
+
+            <a href="{% url 'dashboard' %}">
+                Dashboard
+            </a>
+
+            <a href="{% url 'add_assignment' %}">
+                Add Assignment
+            </a>
+
+            <a href="{% url 'completed_assignments' %}">
+                Completed Assignments
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- Main page content -->
+    <div class="container">
+
+        <h2>Delete Assignment</h2>
+
+        <!-- Delete confirmation card -->
+        <div class="delete-card">
+
+            <h3>Are you sure?</h3>
+
+            <p>
+                You are about to delete:
+                <strong>{{ assignment.title }}</strong>
+            </p>
+
+            <!-- Sends confirmation to Django -->
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <button type="submit" class="confirm-delete">
+                    Delete Assignment
+                </button>
+
+                <a href="{% url 'dashboard' %}" class="cancel-button">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

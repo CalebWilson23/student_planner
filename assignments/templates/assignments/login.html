@@ -1,0 +1,60 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login</title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'assignments/style.css' %}"
+    >
+</head>
+
+<body>
+
+    <!-- Navigation bar -->
+    <div class="navbar">
+        <h1>Student Assignment Planner</h1>
+    </div>
+
+    <!-- Login container -->
+    <div class="auth-container">
+
+        <h2>Login</h2>
+
+        <p>Log in to manage your assignments.</p>
+
+        <!-- Login form -->
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <!-- Displays username and password fields -->
+            {{ form.as_p }}
+
+            <input type="hidden" name="next" value="{{ next }}">
+
+            <button type="submit" class="auth-button">
+                Login
+            </button>
+
+        </form>
+
+        <!-- Links to the registration page -->
+        <p>
+            Don't have an account?
+            <a href="{% url 'register' %}">
+                Register here
+            </a>
+        </p>
+
+    </div>
+
+</body>
+
+</html>

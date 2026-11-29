@@ -1,0 +1,305 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Assignment Planner</title>
+
+    <!-- Connects this page to our CSS file -->
+    <link
+        rel="stylesheet"
+        href="{% static 'assignments/style.css' %}"
+    >
+</head>
+
+<body>
+
+    <!-- Navigation bar -->
+<div class="navbar">
+
+    <!-- Website title -->
+    <h1>Student Assignment Planner</h1>
+
+    <!-- Navigation links -->
+    <div class="nav-links">
+
+        <a href="{% url 'dashboard' %}">
+            Dashboard
+        </a>
+
+        <a href="{% url 'add_assignment' %}">
+            Add Assignment
+        </a>
+
+        <a href="{% url 'completed_assignments' %}">
+            Completed Assignments
+        </a>
+
+        <!-- NEW: Checks if the user is logged in -->
+        {% if user.is_authenticated %}
+
+            <!-- Logs the user out using a POST request -->
+            <form
+                method="POST"
+                action="{% url 'logout' %}"
+                class="logout-form"
+            >
+
+                {% csrf_token %}
+
+                <button type="submit" class="logout-button">
+                    Logout
+                </button>
+
+            </form>
+
+        {% else %}
+
+            <!-- Displays login when the user is not logged in -->
+            <a href="{% url 'login' %}">
+                Login
+            </a>
+
+        {% endif %}
+
+        <!-- END Login and Logout Section -->
+
+    </div>
+
+</div>
+
+    <!-- Main page content -->
+    <div class="container">
+
+        <!-- Dashboard heading -->
+        <h2>My Assignments</h2>
+
+        <!-- Dashboard Statistics Section -->
+        <div class="dashboard-stats">
+
+            <!-- Total Assignments -->
+            <div class="stat-card">
+                <h3>Total Assignments</h3>
+                <p>{{ total_assignments }}</p>
+            </div>
+
+            <!-- Completed Assignments -->
+            <div class="stat-card">
+                <h3>Completed Assignments</h3>
+                <p>{{ completed_count }}</p>
+            </div>
+
+
+            <!-- Pending Assignments -->
+            <div class="stat-card">
+                <h3>Pending Assignments</h3>
+                <p>{{ pending_count }}</p>
+            </div>
+
+        </div>
+        <!-- END Dashboard Statistics -->
+
+        <!-- Search and Filter Section -->
+        <div class="search-filter-container">
+
+            <!-- GET sends search information through the URL -->
+            <form method="GET" action="{% url 'dashboard' %}">
+
+                <!-- Search by assignment title or course -->
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search assignments..."
+                    value="{{ search_query }}"
+                    class="search-input"
+                >
+
+                <!-- Filter assignments by priority -->
+                <select name="priority" class="filter-select">
+
+                    <option value="">
+                        All Priorities
+                    </option>
+
+                    <option
+                        value="High"
+                        {% if priority_filter == "High" %}selected{% endif %}
+                    >
+                        High Priority
+                    </option>
+
+                    <option
+                        value="Medium"
+                        {% if priority_filter == "Medium" %}selected{% endif %}
+                    >
+                        Medium Priority
+                    </option>
+
+                    <option
+                        value="Low"
+                        {% if priority_filter == "Low" %}selected{% endif %}
+                    >
+                        Low Priority
+                    </option>
+
+                </select>
+
+                <!-- Submits the search and filter -->
+                <button type="submit" class="search-button">
+                    Search
+                </button>
+
+                <!-- Clears the search and filter -->
+                <a
+                    href="{% url 'dashboard' %}"
+                    class="clear-button"
+                >
+                    Clear
+                </a>
+
+            </form>
+
+        </div>
+        <!-- END Search and Filter Section -->
+
+        <!-- Checks if assignments exist -->
+        {% if assignments %}
+
+            <!-- Loops through every assignment -->
+            {% for assignment in assignments %}
+
+                <!-- Changes the card border based on assignment priority -->
+                <div class="assignment-card
+                    {% if assignment.priority == 'High' %}
+                        high-priority-card
+                    {% elif assignment.priority == 'Medium' %}
+                        medium-priority-card
+                    {% else %}
+                        low-priority-card
+                    {% endif %}
+                ">
+
+                    <!-- Assignment title -->
+                    <h3>{{ assignment.title }}</h3>
+
+                    <!-- Assignment information -->
+                    <p>
+                        Course: {{ assignment.course }}
+                    </p>
+
+                    <p>
+                        Description: {{ assignment.description }}
+                    </p>
+
+                    <!-- Assignment Due Date -->
+                    <p>
+                        Due Date: {{ assignment.due_date }}
+                    </p>
+
+                    <!-- Due-Date Alert Section -->
+                    {% if assignment.due_status == "overdue" %}
+
+                        <div class="due-alert overdue">
+                            ⚠ Overdue Assignment
+                        </div>
+
+                    {% elif assignment.due_status == "due_soon" %}
+
+                        <div class="due-alert due-soon">
+                            ⏰ Due Soon - Within 3 Days
+                        </div>
+
+                    {% else %}
+
+                        <div class="due-alert on-schedule">
+                            ✓ On Schedule
+                        </div>
+
+                    {% endif %}
+
+                    <p>
+                        Priority:
+
+                        {% if assignment.priority == "High" %}
+
+                            <span class="priority high">
+                                High
+                            </span>
+
+                        {% elif assignment.priority == "Medium" %}
+
+                            <span class="priority medium">
+                                Medium
+                            </span>
+
+                        {% else %}
+
+                            <span class="priority low">
+                                Low
+                            </span>
+
+                        {% endif %}
+                    </p>
+
+                    <p>
+                        Completed: {{ assignment.completed }}
+                    </p>
+
+                    <!-- Edit assignment -->
+                    <a
+                        href="{% url 'edit_assignment' assignment.id %}"
+                        class="button edit-button"
+                    >
+                        Edit
+                    </a>
+
+                    <!-- Delete assignment -->
+                    <a
+                        href="{% url 'delete_assignment' assignment.id %}"
+                        class="button delete-button"
+                    >
+                        Delete
+                    </a>
+
+                    <!-- Mark assignment as completed -->
+                    <!-- Mark assignment as completed using a POST request -->
+                    <form
+                        method="POST"
+                        action="{% url 'mark_completed' assignment.id %}"
+                        class="complete-form"
+                    >
+
+                        {% csrf_token %}
+
+                        <button type="submit" class="button complete-button">
+                            Mark Complete
+                        </button>
+
+                    </form>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <!-- Displays when no assignments match the search -->
+            <!-- Or when there are no pending assignments -->
+            <p>
+                No assignments match your search, or you have
+                no pending assignments.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>
+
