@@ -1,0 +1,151 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Learned Techniques</title>
+
+    <link rel="stylesheet" href="{% static 'assignments/style.css' %}">
+
+</head>
+
+<body class="learned-page">
+
+    <nav class="navbar">
+        <h1>Student Assignment Planner</h1>
+
+        <div class="nav-links">
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'learned_techniques' %}">
+                Learned Techniques
+            </a>
+        </div>
+    </nav>
+
+<main class="container">
+
+    <h1 class="learned-heading">Learned Techniques</h1>
+
+    <p class="learned-description">
+        This page demonstrates three techniques learned
+        from other teams and implemented in the
+        Student Assignment Planner.
+    </p>
+
+    <!-- TECHNIQUE 1: Embedded Google Map -->
+    <section class="technique-card">
+        <h2>1. Embedded Map</h2>
+
+        <p class="source-team">Source Team: ChewFinder - Matthew Trawick</p>
+
+        <p>
+            This interactive map helps students locate
+            campus buildings, libraries, and study locations.
+        </p>
+
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3360.5514658906195!2d-83.60878919999999!3d32.6181348!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88f3e1c401c65e11%3A0x314251b5c384f239!2sMiddle%20Georgia%20State%20University%20-%20Warner%20Robins%20Campus!5e0!3m2!1sen!2sus!4v1796316367646!5m2!1sen!2sus" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+
+    </section>
+
+    <hr>
+
+    <!-- TECHNIQUE 2: Dynamic Button Text -->
+    <section class="technique-card">
+        <h2>2. Dynamic Button Text</h2>
+
+        <p class="source-team">Source Team: AutoShopper - Josh Smith</p>
+
+        <p>
+            This feature allows students to start and stop
+            a study session using a dynamic button.
+        </p>
+
+        <p id="studyStatus">No active study session</p>
+
+        <button id="studyButton" type="button" onclick="toggleStudy()">
+            Start Studying
+        </button>
+    </section>
+    <hr>
+
+    
+    <!-- TECHNIQUE 3: Favorites Icon -->
+    <section class="technique-card">
+        <h2>3. Favorites Icon</h2>
+
+        <p class="source-team">Source Team: ChewFinder - Matthew Trawick</p>
+
+        <p>Favorite your most useful academic resources.</p>
+
+        <div class="resource">
+            <a href="https://docs.python.org/3/">Python Documentation</a>
+            <button class="favorite" type="button"
+                    aria-label="Favorite Python Documentation"
+                    aria-pressed="false"
+                    onclick="toggleFavorite(this)">♡</button>
+        </div>
+
+        <div class="resource">
+            <a href="https://docs.djangoproject.com/">Django Documentation</a>
+            <button class="favorite" type="button"
+                    aria-label="Favorite Django Documentation"
+                    aria-pressed="false"
+                    onclick="toggleFavorite(this)">♡</button>
+        </div>
+
+        <div class="resource">
+            <a href="https://www.w3schools.com/">W3Schools</a>
+            <button class="favorite" type="button"
+                    aria-label="Favorite W3Schools"
+                    aria-pressed="false"
+                    onclick="toggleFavorite(this)">♡</button>
+        </div>
+    </section>
+</main>
+
+<script>
+    // Tracks whether a study session is active
+    let studying = false;
+
+    function toggleStudy() {
+
+        // Switch the current study status
+        studying = !studying;
+
+        // Retrieve the HTML elements
+        const button = document.getElementById("studyButton");
+        const status = document.getElementById("studyStatus");
+
+        // Change the button text based on study status
+        if (studying) {
+            button.textContent = "Stop Studying";
+            status.textContent = "Study session active";
+            button.style.backgroundColor = "green";
+        } else {
+            button.textContent = "Start Studying";
+            status.textContent = "No active study session";
+            button.style.backgroundColor = "";
+        }
+    }
+
+    // TECHNIQUE 3: Toggle favorite resources
+    function toggleFavorite(button) {
+
+        // Add or remove the active CSS class
+        button.classList.toggle("active");
+
+        // Check whether the resource is favorited
+        if (button.classList.contains("active")) {
+            button.textContent = "♥";
+            button.setAttribute("aria-pressed", "true");
+        } else {
+            button.textContent = "♡";
+            button.setAttribute("aria-pressed", "false");
+        }
+    }
+</script>
+</body>
+</html>

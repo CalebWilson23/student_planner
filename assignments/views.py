@@ -266,3 +266,7 @@ def register(request):
         'assignments/register.html',
         {'form': form}
     )
+
+# Learned Techniques page
+def learned_techniques(request):
+    return render(request, 'assignments/learned_techniques.html')

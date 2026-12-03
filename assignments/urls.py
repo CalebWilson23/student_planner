@@ -53,4 +53,11 @@ path(
     auth_views.LogoutView.as_view(),
     name='logout'
 ),
+
+# Learned Techniques URL
+path(
+    'learned/',
+    views.learned_techniques,
+    name='learned_techniques'
+),
 ]
